@@ -1,6 +1,6 @@
 import { defineConfig } from "@playwright/test";
 
-const apiUrl = process.env.ACTIVITY_API_URL ?? "http://127.0.0.1:3000";
+const apiUrl = process.env.ACTIVITY_API_URL ?? "http://127.0.0.1:3001";
 const useLocalService = !process.env.ACTIVITY_API_URL;
 
 export default defineConfig({

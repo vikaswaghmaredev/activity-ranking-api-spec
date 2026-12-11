@@ -8,16 +8,16 @@ not part of this project.
 
 Requirements: Node.js 22.18 or newer.
 
-Run the API tests with a deterministic Open-Meteo stub:
+Run the API tests with a deterministic Open-Meteo stub. Playwright starts a
+test API on `http://127.0.0.1:3001` and the stub on port 4010:
 
 ```sh
 npm ci
 npm test
 ```
 
-Playwright starts the API and local weather-provider stub automatically. The
-stub is used only by the test run; no live weather requests are made. To run
-the API against the real Open-Meteo services, run:
+The stub is used only by the test run; no live weather requests are made. To
+run the API against the real Open-Meteo services, run:
 
 ```sh
 npm start
