@@ -9,5 +9,11 @@
     "types": ["node"],
     "skipLibCheck": true
   },
-  "include": ["*.mts", "*.ts", "test-support/**/*.mts", "tests/**/*.ts"]
+  "include": [
+    "*.mts",
+    "*.ts",
+    "features/**/*.mts",
+    "test-support/**/*.mts",
+    "tests/**/*.ts"
+  ]
 }

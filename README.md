@@ -8,8 +8,9 @@ not part of this project.
 
 Requirements: Node.js 22.18 or newer.
 
-Run the API tests with a deterministic Open-Meteo stub. Playwright starts a
-test API on `http://127.0.0.1:3001` and the stub on port 4010:
+Run both the Playwright API checks and executable Gherkin scenarios with a
+deterministic Open-Meteo stub. Each runner starts a test API on
+`http://127.0.0.1:3001` and the stub on port 4010:
 
 ```sh
 npm ci
@@ -77,8 +78,10 @@ Partial matches are returned as
 
 ## Test approach
 
-The Gherkin criteria are in `features/activity-ranking.feature`; executable
-Playwright API checks are in `tests/activity-ranking-api.spec.ts`. The test
-stub provides fixed city and weather responses so the suite is repeatable and
-does not depend on upstream availability or changing forecasts. The tests
-verify the public API response, not the exact weather-to-score thresholds.
+The Gherkin criteria are in `features/activity-ranking.feature`, with Cucumber
+step definitions in `features/step-definitions/activity-ranking.steps.mts`.
+`npm test` executes these scenarios and the additional Playwright API checks
+in `tests/activity-ranking-api.spec.ts`. The test stub provides fixed city and
+weather responses so the suite is repeatable and independent of upstream
+availability. The tests verify the public API response, not exact
+weather-to-score thresholds.

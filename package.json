@@ -1,13 +1,17 @@
 {
   "name": "activity-ranking-api-spec",
   "private": true,
+  "type": "module",
   "scripts": {
     "start": "node server.mts",
-    "test": "playwright test --config=playwright.config.ts",
+    "test": "npm run test:playwright && npm run test:gherkin",
+    "test:playwright": "playwright test --config=playwright.config.ts",
+    "test:gherkin": "cucumber-js --import test-support/cucumber-hooks.mts --import features/step-definitions/activity-ranking.steps.mts --format progress",
     "test:list": "playwright test --config=playwright.config.ts --list",
     "typecheck": "tsc --noEmit"
   },
   "devDependencies": {
+    "@cucumber/cucumber": "^13.3.0",
     "@playwright/test": "^1.64.1",
     "@types/node": "^26.6.12",
     "typescript": "^7.0.2"
