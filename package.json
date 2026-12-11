@@ -1,0 +1,11 @@
+{
+  "name": "activity-ranking-api-spec",
+  "private": true,
+  "scripts": {
+    "test": "playwright test --config=playwright.config.ts",
+    "test:list": "playwright test --config=playwright.config.ts --list"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.64.1"
+  }
+}
