@@ -2,10 +2,14 @@
   "name": "activity-ranking-api-spec",
   "private": true,
   "scripts": {
+    "start": "node server.mts",
     "test": "playwright test --config=playwright.config.ts",
-    "test:list": "playwright test --config=playwright.config.ts --list"
+    "test:list": "playwright test --config=playwright.config.ts --list",
+    "typecheck": "tsc --noEmit"
   },
   "devDependencies": {
-    "@playwright/test": "^1.64.1"
+    "@playwright/test": "^1.64.1",
+    "@types/node": "^26.6.12",
+    "typescript": "^7.0.2"
   }
 }
